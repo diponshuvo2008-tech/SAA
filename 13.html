@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Untitled Project</title><meta name="title" content="Untitled Project"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><style id="__livecodes_styles__"></style><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ID Card Generator - Voter Application</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f2f5f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+  }
+  h1 { margin-bottom: 20px; }
+
+  form {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+  }
+  form input {
+    display: block;
+    margin: 10px 0;
+    padding: 8px;
+    width: 250px;
+  }
+  button {
+    padding: 8px 15px;
+    border: none;
+    background: #34495e;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 5px;
+  }
+
+  /* ID Card style */
+  .id-card {
+    width: 340px;
+    height: 210px;
+    background: #e8eef5;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+    display: none; /* hidden until generated */
+  }
+  .id-card h2 {
+    text-align: center;
+    font-size: 16px;
+    margin: 0 0 15px 0;
+    font-weight: bold;
+  }
+  .id-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .photo {
+    width: 80px;
+    height: 100px;
+    background: #fff;
+    border: 2px solid #bbb;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .details {
+    flex: 1;
+    margin-left: 15px;
+  }
+  .details div {
+    margin: 6px 0;
+    font-size: 14px;
+  }
+  .qr {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+  }
+  .qr img {
+    width: 70px;
+    height: 70px;
+  }
+</style>
+
+
+  <h1>ID Card Generator</h1>
+  <form id="idForm">
+    <input type="text" id="nameInput" placeholder="Enter Name" required="">
+    <input type="text" id="idInput" placeholder="Enter ID Number" required="">
+    <input type="file" id="photoInput" accept="image/*" required="">
+    <button type="submit">Generate ID Card</button>
+  </form>
+
+  <!-- ID Card Preview -->
+  <div class="id-card" id="idCard">
+    <h2>Voter Application</h2>
+    <div class="id-body">
+      <div class="photo" id="photoBox">
+        <span>Photo</span>
+      </div>
+      <div class="details">
+        <div><strong>ID Name:</strong> <span id="cardName"></span></div>
+        <div><strong>ID Number:</strong> <span id="cardID"></span></div>
+      </div>
+    </div>
+
+  <!-- Download Button -->
+  <button id="downloadBtn" style="display:none;">Download Card</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+document.getElementById("idForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  // Get inputs
+  const name = document.getElementById("nameInput").value;
+  const idNumber = document.getElementById("idInput").value;
+  const photoFile = document.getElementById("photoInput").files[0];
+
+  // Set values in card
+  document.getElementById("cardName").textContent = name;
+  document.getElementById("cardID").textContent = idNumber;
+
+
+  // Load photo
+  if(photoFile){
+    const reader = new FileReader();
+    reader.onload = function(e){
+      const img = document.createElement("img");
+      img.src = e.target.result;
+      const photoBox = document.getElementById("photoBox");
+      photoBox.innerHTML = "";
+      photoBox.appendChild(img);
+    }
+    reader.readAsDataURL(photoFile);
+  }
+
+  // Show card and download button
+  document.getElementById("idCard").style.display = "block";
+  document.getElementById("downloadBtn").style.display = "inline-block";
+});
+
+// Download card as image
+document.getElementById("downloadBtn").addEventListener("click", function(){
+  const card = document.getElementById("idCard");
+  html2canvas(card).then(canvas => {
+    const link = document.createElement("a");
+    link.download = "idcard.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+});
+</script>
+
+<script></script></body></html>
